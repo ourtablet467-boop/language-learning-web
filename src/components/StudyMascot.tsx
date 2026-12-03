@@ -8,7 +8,7 @@ interface StudyMascotProps {
   className?: string;
 }
 
-export function FluencyraLogo({ size = 28 }: { size?: number }) {
+export function LingoSproutLogo({ size = 28 }: { size?: number }) {
   return (
     <svg
       width={size}
@@ -33,10 +33,103 @@ export function FluencyraLogo({ size = 28 }: { size?: number }) {
   );
 }
 
-export const VocaSproutLogo = FluencyraLogo;
+export const FluencyraLogo = LingoSproutLogo;
+export const VocaSproutLogo = LingoSproutLogo;
 
 /**
- * Filo — Fluencyra's custom geometric owl-fox companion with 3 expressive moods.
+ * Animated Streak Flame SVG for Desktop Stats & Celebration Banners.
+ */
+export function AnimatedStreakFlame({
+  active = true,
+  size = 44,
+}: {
+  active?: boolean;
+  size?: number;
+}) {
+  return (
+    <motion.div
+      className="inline-flex items-center justify-center select-none"
+      animate={
+        active
+          ? { scale: [1, 1.07, 0.98, 1], y: [0, -2, 0] }
+          : undefined
+      }
+      transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+    >
+      <svg
+        width={size}
+        height={size}
+        viewBox="0 0 48 48"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+        <path
+          d="M25.5 5C25.5 5 35 12.8 35 23.5C35 31.5 29.8 39 22 39C14.8 39 10 33.2 10 26.2C10 20.4 13.4 15.5 17 13C16.8 16.4 18.6 18.6 20.5 19.2C20.2 13.5 22.4 8.5 25.5 5Z"
+          fill={active ? '#FF9600' : '#CBD5E1'}
+          stroke={active ? '#E57C00' : '#94A3B8'}
+          strokeWidth="2.5"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M23.5 18C26.5 21.5 28 25 27.5 29.5C27.1 33 24.8 35.5 21.8 35.5C18.8 35.5 16.5 33 16.5 29.5C16.5 26 18.5 22.8 21.2 21.5C21.2 23.2 22 24.4 23 24.8C22.8 22.5 23 20.2 23.5 18Z"
+          fill={active ? '#FFC800' : '#E2E8F0'}
+        />
+      </svg>
+    </motion.div>
+  );
+}
+
+/**
+ * Animated Celebration Sparkles SVG Burst for Lesson / Story Completion.
+ */
+export function CelebrationBurst({ size = 120 }: { size?: number }) {
+  return (
+    <motion.svg
+      width={size}
+      height={size}
+      viewBox="0 0 120 120"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      initial={{ scale: 0.7, opacity: 0 }}
+      animate={{ scale: [0.85, 1.06, 1], opacity: 1 }}
+      transition={{ duration: 0.55, ease: 'easeOut' }}
+      aria-hidden="true"
+    >
+      <motion.circle
+        cx="20"
+        cy="28"
+        r="5"
+        fill="#FFC800"
+        animate={{ y: [0, -6, 0], opacity: [0.7, 1, 0.7] }}
+        transition={{ duration: 2, repeat: Infinity }}
+      />
+      <motion.circle
+        cx="100"
+        cy="30"
+        r="4.5"
+        fill="#1CB0F6"
+        animate={{ y: [0, -5, 0], opacity: [0.7, 1, 0.7] }}
+        transition={{ duration: 1.7, repeat: Infinity, delay: 0.3 }}
+      />
+      <motion.path
+        d="M16 74L21 68L26 74L21 80Z"
+        fill="#58CC02"
+        animate={{ rotate: [0, 45, 0] }}
+        transition={{ duration: 2.2, repeat: Infinity }}
+      />
+      <motion.path
+        d="M96 76L101 70L106 76L101 82Z"
+        fill="#FF4B4B"
+        animate={{ rotate: [0, -45, 0] }}
+        transition={{ duration: 2.2, repeat: Infinity, delay: 0.2 }}
+      />
+    </motion.svg>
+  );
+}
+
+/**
+ * Filo — LingoSprout's custom geometric owl-fox companion with 3 expressive moods.
  */
 export function StudyMascot({
   mood = 'happy',
@@ -69,7 +162,7 @@ export function StudyMascot({
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         role="img"
-        aria-label={`Filo the Fluencyra companion looking ${mood}`}
+        aria-label={`Filo the LingoSprout companion looking ${mood}`}
       >
         {/* Ground Shadow */}
         <ellipse cx="60" cy="110" rx="32" ry="5" fill="#DCE5EC" />

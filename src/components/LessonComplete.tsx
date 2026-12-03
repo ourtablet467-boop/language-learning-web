@@ -37,10 +37,10 @@ export function LessonComplete({
 
   const handleShare = async () => {
     sounds.pop();
-    const text = `I just completed "${summary.lessonTitle}" on Fluencyra with ${summary.accuracy}% accuracy and earned +${summary.xpAwarded} Study XP!`;
+    const text = `I just completed "${summary.lessonTitle}" on LingoSprout with ${summary.accuracy}% accuracy and earned +${summary.xpAwarded} Study XP!`;
     try {
       if (navigator.share) {
-        await navigator.share({ title: 'Fluencyra Progress', text });
+        await navigator.share({ title: 'LingoSprout Progress', text });
       } else if (navigator.clipboard) {
         await navigator.clipboard.writeText(text);
       }

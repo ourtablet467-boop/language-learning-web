@@ -51,7 +51,7 @@ export function AdContainer({
               <BookOpenCheck className="w-6 h-6" />
             </div>
             <div className="text-sm font-black text-slate-800">
-              Fluencyra Educational Partner Slot
+              LingoSprout Educational Partner Slot
             </div>
             <p className="text-xs font-semibold text-slate-500 mt-1 max-w-xs">
               AdSense-safe transition container (`{slotId}`) with reserved height to

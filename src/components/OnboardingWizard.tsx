@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { ArrowLeft, Check, Flame, Sparkles, Clock } from 'lucide-react';
 import { COURSES } from '../data/coursesData';
 import { CourseId, NativeLang } from '../types/language';
-import { FluencyraLogo, StudyMascot } from './StudyMascot';
+import { LingoSproutLogo, StudyMascot } from './StudyMascot';
 import { sounds } from '../utils/sounds';
 
 interface OnboardingWizardProps {
@@ -90,7 +90,7 @@ export function OnboardingWizard({ onComplete }: OnboardingWizardProps) {
           </button>
         ) : (
           <div className="w-11 h-11 rounded-2xl bg-white border-2 border-slate-200 flex items-center justify-center shrink-0">
-            <FluencyraLogo size={28} />
+            <LingoSproutLogo size={28} />
           </div>
         )}
 
@@ -122,7 +122,7 @@ export function OnboardingWizard({ onComplete }: OnboardingWizardProps) {
             {step === 1 &&
               (isBn
                 ? 'স্বাগতম! আপনি কোন ভাষায় শিখতে চান?'
-                : 'Welcome to Fluencyra! Pick your instruction language.')}
+                : 'Welcome to LingoSprout! Pick your instruction language.')}
             {step === 2 &&
               (isBn
                 ? 'দারুণ! এবার কোন ভাষাটি আয়ত্ত করতে চান?'
