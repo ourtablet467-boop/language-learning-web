@@ -1,0 +1,8 @@
+{
+  "name": "VocaSprout",
+  "description": "A tactile, mobile-first language learning platform with CEFR lesson paths, dual-speed native speech, multi-mode exercises, 5-heart spaced repetition, and 7-tier weekly leagues.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

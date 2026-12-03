@@ -1,0 +1,223 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private learner progression, heart economy, daily study goal, and completed lesson tracking.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "nativeLang": {
+          "type": "string",
+          "enum": ["en", "bn"]
+        },
+        "targetCourseId": {
+          "type": "string",
+          "enum": ["en-mastery", "en-spoken", "es", "ar", "ja", "ko", "de", "fr"]
+        },
+        "dailyGoal": {
+          "type": "integer"
+        },
+        "totalXP": {
+          "type": "integer"
+        },
+        "weeklyXP": {
+          "type": "integer"
+        },
+        "dailyXP": {
+          "type": "integer"
+        },
+        "streak": {
+          "type": "integer"
+        },
+        "lastActiveDate": {
+          "type": "string",
+          "maxLength": 16,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "hearts": {
+          "type": "integer"
+        },
+        "lastHeartLostAt": {
+          "type": "integer"
+        },
+        "completedLessons": {
+          "type": "array"
+        },
+        "dailyXpLessonsCount": {
+          "type": "integer"
+        },
+        "lastResetDate": {
+          "type": "string",
+          "maxLength": 16,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "nativeLang",
+        "targetCourseId",
+        "dailyGoal",
+        "totalXP",
+        "weeklyXP",
+        "dailyXP",
+        "streak",
+        "lastActiveDate",
+        "hearts",
+        "lastHeartLostAt",
+        "completedLessons",
+        "dailyXpLessonsCount",
+        "lastResetDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Public merit leaderboard profile containing non-sensitive learning metrics and league tier.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "countryFlag": {
+          "type": "string",
+          "maxLength": 12
+        },
+        "targetCourseId": {
+          "type": "string",
+          "enum": ["en-mastery", "en-spoken", "es", "ar", "ja", "ko", "de", "fr"]
+        },
+        "weeklyXP": {
+          "type": "integer"
+        },
+        "totalXP": {
+          "type": "integer"
+        },
+        "streak": {
+          "type": "integer"
+        },
+        "leagueTier": {
+          "type": "string",
+          "enum": ["iron", "bronze", "silver", "gold", "diamond", "platinum", "infinity"]
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "countryFlag",
+        "targetCourseId",
+        "weeklyXP",
+        "totalXP",
+        "streak",
+        "leagueTier",
+        "isPublic",
+        "updatedAt"
+      ]
+    },
+    "LessonAttempt": {
+      "title": "LessonAttempt",
+      "description": "Immutable append-only lesson completion record used for anti-bot verification and study audit.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "courseId": {
+          "type": "string",
+          "enum": ["en-mastery", "en-spoken", "es", "ar", "ja", "ko", "de", "fr"]
+        },
+        "lessonId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "accuracy": {
+          "type": "integer"
+        },
+        "durationSeconds": {
+          "type": "integer"
+        },
+        "xpAwarded": {
+          "type": "integer"
+        },
+        "isValid": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "courseId",
+        "lessonId",
+        "accuracy",
+        "durationSeconds",
+        "xpAwarded",
+        "isValid",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only learner state and progression record."
+    },
+    "/publicProfiles/{uid}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Public non-PII leaderboard rankings across the 7 merit leagues."
+    },
+    "/lessonAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/LessonAttempt" },
+      "description": "Append-only lesson completion telemetry for integrity verification."
+    }
+  }
+}
